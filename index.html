@@ -708,7 +708,7 @@
                 <a href="#sec-creds" class="back-top">🔐 رفتن به یوزرنیم و پسورد ↓</a>
             </div>
 
-            <!-- بخش ۳: دریافت یوزرنیم و پسورد -->
+            <!-- بخش ۳: دریافت یوزرنیم و پسورد (ثابت در HTML) -->
             <div class="section-block creds-block" id="sec-creds">
                 <div class="section-header">
                     <span class="section-title green">🔐 یوزرنیم و پسورد (مشترک برای همه سرورها)</span>
@@ -718,14 +718,14 @@
                     <div class="server-item">
                         <span class="server-name">👤 Username</span>
                         <div class="server-right">
-                            <span class="server-addr" id="global-user">APIXDDHpyoViVTC</span>
+                            <span class="server-addr" id="global-user">vikkingur</span>
                             <button class="btn-copy" type="button" onclick="copyFromElement('global-user', this)">کپی</button>
                         </div>
                     </div>
                     <div class="server-item">
                         <span class="server-name">🔑 Password</span>
                         <div class="server-right">
-                            <span class="server-addr" id="global-pass">@vpnclientpro3</span>
+                            <span class="server-addr" id="global-pass">Sm@rtDNSpr0xy.</span>
                             <button class="btn-copy" type="button" onclick="copyFromElement('global-pass', this)">کپی</button>
                         </div>
                     </div>
@@ -744,54 +744,53 @@
 
     <script>
         const TXT_URL = './servers.txt';
-        const DEFAULT_USER = 'APIXDDHpyoViVTC';
-        const DEFAULT_PASS = '@vpnclientpro3';
+        const FIXED_USER = 'vikkingur';
+        const FIXED_PASS = 'Sm@rtDNSpr0xy.';
 
         const FALLBACK_TXT = `# --- همراه اول و شاتل ---
-سوئد 🇸🇪 | 188.126.73.154:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-سوئد 🇸🇪 | 188.126.73.155:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-سوئد 🇸🇪 | 188.126.73.156:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-سوئد 🇸🇪 | 188.126.73.157:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-سوئد 🇸🇪 | 188.126.73.158:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-ترکیه 🇹🇷 | 188.132.173.36:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-ترکیه 🇹🇷 | 188.132.173.34:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-ترکیه 🇹🇷 | 188.132.173.35:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-ترکیه 🇹🇷 | 188.132.173.37:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-آمریکا 🇺🇸 | 37.221.112.226:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-آمریکا 🇺🇸 | 37.221.112.227:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-هلند 🇳🇱 | 82.103.130.74:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-هلند 🇳🇱 | 82.103.130.73:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-هلند 🇳🇱 | 82.103.130.72:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-برزیل 🇧🇷 | 181.214.52.26:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-هنگ‌کنگ 🇭🇰 | 89.45.6.178:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-یونان 🇬🇷 | 95.129.40.33:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
-هند 🇮🇳 | 65.20.80.9:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | mci
+سوئد 🇸🇪 | 188.126.73.154:1600
+سوئد 🇸🇪 | 188.126.73.155:1600
+سوئد 🇸🇪 | 188.126.73.156:1600
+سوئد 🇸🇪 | 188.126.73.157:1600
+سوئد 🇸🇪 | 188.126.73.158:1600
+ترکیه 🇹🇷 | 188.132.173.36:1600
+ترکیه 🇹🇷 | 188.132.173.34:1600
+ترکیه 🇹🇷 | 188.132.173.35:1600
+ترکیه 🇹🇷 | 188.132.173.37:1600
+آمریکا 🇺🇸 | 37.221.112.226:1600
+آمریکا 🇺🇸 | 37.221.112.227:1600
+هلند 🇳🇱 | 82.103.130.74:1600
+هلند 🇳🇱 | 82.103.130.73:1600
+هلند 🇳🇱 | 82.103.130.72:1600
+برزیل 🇧🇷 | 181.214.52.26:1600
+هنگ‌کنگ 🇭🇰 | 89.45.6.178:1600
+یونان 🇬🇷 | 95.129.40.33:1600
+هند 🇮🇳 | 65.20.80.9:1600
 
 # --- ایرانسل، مخابرات و سایر ---
-امارات UAE 🇦🇪 | 45.9.250.188:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-سوئیس CH 🇨🇭 | 92.39.53.115:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-استرالیا AU 🇦🇺 | 118.127.62.190:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-استرالیا AU 🇦🇺 | 118.127.62.189:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-آلمان DE 🇩🇪 | 5.45.184.151:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-آلمان DE 🇩🇪 | 5.45.184.13:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-دانمارک DK 🇩🇰 | 82.103.130.74:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-فرانسه FR 🇫🇷 | 194.102.180.156:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-ایرلند IE 🇮🇪 | 38.180.151.218:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-هند IN 🇮🇳 | 103.215.216.43:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-هند IN 🇮🇳 | 65.20.71.73:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-ژاپن JP 🇯🇵 | 38.34.185.11:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-هلند NL 🇳🇱 | 185.126.34.99:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-سوئد SE 🇸🇪 | 188.126.73.154:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-سنگاپور SG 🇸🇬 | 194.102.181.166:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-ترکیه TR 🇹🇷 | 188.132.173.36:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-ترکیه TR 🇹🇷 | 188.132.173.34:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-بریتانیا UK 🇬🇧 | 88.150.151.101:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-آمریکا US 🇺🇸 | 163.123.140.26:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other
-آمریکا US 🇺🇸 | 37.221.112.226:1600 | APIXDDHpyoViVTC | @vpnclientpro3 | other`;
+امارات UAE 🇦🇪 | 45.9.250.188:1600
+سوئیس CH 🇨🇭 | 92.39.53.115:1600
+استرالیا AU 🇦🇺 | 118.127.62.190:1600
+استرالیا AU 🇦🇺 | 118.127.62.189:1600
+آلمان DE 🇩🇪 | 5.45.184.151:1600
+آلمان DE 🇩🇪 | 5.45.184.13:1600
+دانمارک DK 🇩🇰 | 82.103.130.74:1600
+فرانسه FR 🇫🇷 | 194.102.180.156:1600
+ایرلند IE 🇮🇪 | 38.180.151.218:1600
+هند IN 🇮🇳 | 103.215.216.43:1600
+هند IN 🇮🇳 | 65.20.71.73:1600
+ژاپن JP 🇯🇵 | 38.34.185.11:1600
+هلند NL 🇳🇱 | 185.126.34.99:1600
+سوئد SE 🇸🇪 | 188.126.73.154:1600
+سنگاپور SG 🇸🇬 | 194.102.181.166:1600
+ترکیه TR 🇹🇷 | 188.132.173.36:1600
+ترکیه TR 🇹🇷 | 188.132.173.34:1600
+بریتانیا UK 🇬🇧 | 88.150.151.101:1600
+آمریکا US 🇺🇸 | 163.123.140.26:1600
+آمریکا US 🇺🇸 | 37.221.112.226:1600`;
 
         let mciServers = [];
         let irancellServers = [];
-        let rawTxtContent = '';
 
         function showToast(text) {
             const toast = document.getElementById('toast');
@@ -841,9 +840,7 @@
         }
 
         function copyCredentialsBoth() {
-            const u = document.getElementById('global-user').textContent.trim();
-            const p = document.getElementById('global-pass').textContent.trim();
-            copyText(`Username: ${u}\nPassword: ${p}`);
+            copyText(`Username: ${FIXED_USER}\nPassword: ${FIXED_PASS}`);
             showToast('یوزرنیم و پسورد کپی شدند!');
         }
 
@@ -853,29 +850,23 @@
             const title = groupName === 'mci'
                 ? '🔵 سرورهای همراه اول و شاتل:'
                 : '🟡 سرورهای ایرانسل، مخابرات و سایر:';
-            const u = document.getElementById('global-user').textContent.trim();
-            const p = document.getElementById('global-pass').textContent.trim();
             const body = list.map(s => `${s.country}: ${s.host}`).join('\n');
-            copyText(`${title}\n${body}\n\n👤 Username: ${u}\n🔑 Password: ${p}\n📢 @vpnclientpro3`);
+            copyText(`${title}\n${body}\n\n👤 Username: ${FIXED_USER}\n🔑 Password: ${FIXED_PASS}\n📢 @vpnclientpro3`);
             showToast('لیست سرورهای این بخش کپی شد!');
         }
 
         function copyAllServers() {
-            const u = document.getElementById('global-user').textContent.trim();
-            const p = document.getElementById('global-pass').textContent.trim();
             const part1 = mciServers.map(s => `${s.country}: ${s.host}`).join('\n');
             const part2 = irancellServers.map(s => `${s.country}: ${s.host}`).join('\n');
-            const fullText = `🔵 لیست سرورهای همراه اول و شاتل:\n${part1}\n\n🟡 لیست سرورهای ایرانسل، مخابرات و سایر:\n${part2}\n\n👤 Username: ${u}\n🔑 Password: ${p}\n📢 @vpnclientpro3`;
+            const fullText = `🔵 لیست سرورهای همراه اول و شاتل:\n${part1}\n\n🟡 لیست سرورهای ایرانسل، مخابرات و سایر:\n${part2}\n\n👤 Username: ${FIXED_USER}\n🔑 Password: ${FIXED_PASS}\n📢 @vpnclientpro3`;
             copyText(fullText);
             showToast('کل لیست سرورها کپی شد!');
         }
 
         function downloadServersTxt() {
-            const u = document.getElementById('global-user').textContent.trim();
-            const p = document.getElementById('global-pass').textContent.trim();
             const part1 = mciServers.map(s => `${s.country}: ${s.host}`).join('\n');
             const part2 = irancellServers.map(s => `${s.country}: ${s.host}`).join('\n');
-            const contentToDownload = `OpenConnect Servers (@vpnclientpro3)\n\n🔵 همراه اول و شاتل:\n${part1}\n\n🟡 ایرانسل، مخابرات و سایر:\n${part2}\n\nUsername: ${u}\nPassword: ${p}`;
+            const contentToDownload = `OpenConnect Servers (@vpnclientpro3)\n\n🔵 همراه اول و شاتل:\n${part1}\n\n🟡 ایرانسل، مخابرات و سایر:\n${part2}\n\nUsername: ${FIXED_USER}\nPassword: ${FIXED_PASS}`;
 
             const blob = new Blob([contentToDownload], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -921,17 +912,13 @@
         function renderServersFromText(data) {
             const mciContainer = document.getElementById('list-mci');
             const irancellContainer = document.getElementById('list-irancell');
-            rawTxtContent = data;
 
             mciContainer.innerHTML = '';
             irancellContainer.innerHTML = '';
             mciServers = [];
             irancellServers = [];
 
-            let detectedUser = DEFAULT_USER;
-            let detectedPass = DEFAULT_PASS;
             let currentSection = 'mci';
-
             const rawLines = data.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 
             rawLines.forEach(line => {
@@ -944,6 +931,11 @@
                     return;
                 }
 
+                // نادیده گرفتن خطوط احتمالی یوزرنیم یا پسورد در فایل متنی
+                if (/^(user(name)?|pass(word)?)\s*:/i.test(line)) {
+                    return;
+                }
+
                 let country = 'سرور';
                 let host = '';
                 let group = currentSection;
@@ -952,10 +944,8 @@
                     const parts = line.split('|').map(p => p.trim());
                     country = (parts[0] || country).replace(/\(همراه اول و شاتل.*?\)/g, '').trim();
                     host = parts[1] || '';
-                    if (parts[2] && parts[2] !== '-') detectedUser = parts[2];
-                    if (parts[3] && parts[3] !== '-') detectedPass = parts[3];
 
-                    const tag = (parts[4] || '').toLowerCase();
+                    const tag = (parts[2] || '').toLowerCase();
                     if (tag.includes('همراه') || tag.includes('شاتل') || tag.includes('mci') || tag.includes('🔵')) {
                         group = 'mci';
                     } else if (tag.includes('ایرانسل') || tag.includes('مخابرات') || tag.includes('سایر') || tag.includes('تست') || tag.includes('other')) {
@@ -975,9 +965,6 @@
                     irancellContainer.appendChild(createServerItem(country, host));
                 }
             });
-
-            document.getElementById('global-user').textContent = detectedUser;
-            document.getElementById('global-pass').textContent = detectedPass;
         }
 
         async function loadServers() {
