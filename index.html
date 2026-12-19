@@ -6,16 +6,17 @@
   <title>OpenConnect VPN Dashboard</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --panel: #111827;
-      --card: #162033;
-      --input: #0b1220;
-      --border: #26354d;
+      --bg: #070c17;
+      --panel: #0f172a;
+      --card: #111b2e;
+      --input: #080e1a;
+      --border: #243654;
       --text: #e5e7eb;
       --muted: #94a3b8;
       --accent: #2563eb;
-      --accent-hover: #1d4ed8;
       --ok: #16a34a;
+      --cyan: #22d3ee;
+      --violet: #a855f7;
     }
 
     * { box-sizing: border-box; }
@@ -23,7 +24,7 @@
     body {
       margin: 0;
       font-family: Vazirmatn, system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #13223b 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #172846 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
     }
@@ -31,7 +32,7 @@
     .wrap {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 18px;
     }
 
     header {
@@ -40,9 +41,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      background: rgba(17, 24, 39, 0.92);
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px 20px;
       margin-bottom: 18px;
     }
@@ -51,13 +52,14 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      flex-wrap: wrap;
     }
 
     .logo-box {
       width: 54px;
       height: 54px;
       border-radius: 14px;
-      background: #0f172a;
+      background: var(--input);
       border: 1px solid var(--border);
       display: grid;
       place-items: center;
@@ -71,92 +73,102 @@
       object-fit: contain;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
+    .orbit-badges {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .brand p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
+    .spin-ring {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--input);
+      overflow: hidden;
     }
 
-    .auth-bar {
+    .spin-ring::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--cyan), transparent 35%, var(--accent), transparent 70%, var(--violet));
+      animation: spinRing 3.2s linear infinite;
+    }
+
+    .spin-ring.alt::before {
+      background: conic-gradient(from 180deg, #22c55e, transparent 35%, var(--cyan), transparent 70%, #f59e0b);
+      animation-direction: reverse;
+    }
+
+    .spin-inner {
+      position: relative;
+      z-index: 1;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #0b1324;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      padding: 6px;
+      color: #f8fafc;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
 
-    .auth-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 5px 8px 5px 10px;
-    }
-
-    .pill {
-      font-size: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      direction: ltr;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .btn {
-      background: var(--accent);
-      color: #fff;
+    .btn, .channel-btn {
       border: 0;
-      border-radius: 10px;
-      padding: 9px 14px;
+      border-radius: 11px;
+      padding: 10px 14px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      color: #fff;
+      background: var(--accent);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .btn:hover { background: var(--accent-hover); }
+    .channel-btn {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    }
+
     .btn.ok { background: var(--ok); }
-
-    .mini-btn {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .mini-btn.ok {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #fff;
-    }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
     }
 
     .search {
       background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
+      border-radius: 11px;
+      padding: 10px 13px;
       font-size: 13px;
       min-width: 240px;
       outline: none;
@@ -164,23 +176,80 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .flash-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 2px;
+      background: var(--input);
+      overflow: hidden;
+    }
+
+    .flash-card::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        var(--cyan) 38deg,
+        transparent 75deg,
+        var(--violet) 155deg,
+        transparent 195deg,
+        #22c55e 275deg,
+        transparent 320deg
+      );
+      animation: flashSweep 3.4s linear infinite;
+    }
+
+    .flash-card:nth-child(even)::before {
+      animation-direction: reverse;
+      animation-duration: 2.7s;
+    }
+
+    @keyframes flashSweep {
+      0% { transform: rotate(0deg); filter: brightness(0.95); }
+      50% { filter: brightness(1.45); }
+      100% { transform: rotate(360deg); filter: brightness(0.95); }
     }
 
     .card {
+      position: relative;
+      z-index: 1;
       background: var(--card);
-      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 15px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      height: 100%;
     }
 
-    .country {
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding-bottom: 8px;
+    }
+
+    .country-label {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .proto-tag {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
     }
 
     .field {
@@ -204,7 +273,7 @@
       flex: 1;
       background: var(--input);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 8px 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
@@ -215,25 +284,52 @@
       white-space: nowrap;
     }
 
-    .copy-btn {
-      margin-top: 4px;
-      width: 100%;
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 13px;
-      font-weight: 600;
+    .mini-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .copy-btn.ok { background: var(--ok); }
+    .mini-btn.ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+
+    .bottom-auth {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bottom-auth-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bottom-auth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
 
     footer {
-      margin-top: 22px;
-      padding: 14px 18px;
-      background: rgba(17, 24, 39, 0.8);
+      margin-top: 14px;
+      padding: 12px 18px;
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid var(--border);
       border-radius: 14px;
       display: flex;
@@ -246,10 +342,11 @@
     }
 
     footer a {
-      color: #93c5fd;
+      color: #67e8f9;
       text-decoration: none;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       direction: ltr;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -265,36 +362,46 @@
             <path d="M16 49C28 58 46 54 54 41" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
           </svg>
         </div>
+
+        <div class="orbit-badges">
+          <div class="spin-ring">
+            <div class="spin-inner">نامحدود</div>
+          </div>
+          <div class="spin-ring alt">
+            <div class="spin-inner">اوپن کانکت</div>
+          </div>
+        </div>
+
         <div>
-          <h1>OpenConnect VPN Dashboard</h1>
-          <p>سرورها + یوزرنیم و پسورد (تعداد: <strong id="server-count">0</strong>)</p>
+          <h1 style="margin:0;font-size:19px;">OpenConnect VPN</h1>
+          <div style="font-size:12px;color:var(--muted)">تعداد سرور: <strong id="server-count">0</strong></div>
         </div>
       </div>
 
-      <div class="auth-bar">
-        <div class="auth-item">
-          <span class="pill" id="hdr-user">User: ...</span>
-          <button class="mini-btn" id="copy-user" type="button">کپی یوزرنیم</button>
-        </div>
-        <div class="auth-item">
-          <span class="pill" id="hdr-pass">Pass: ...</span>
-          <button class="mini-btn" id="copy-pass" type="button">کپی پسورد</button>
-        </div>
-        <button class="btn" id="toggle-pass" type="button">نمایش/مخفی</button>
-        <a class="btn" id="tg-link" href="https://t.me/vpnclientpro3" target="_blank" rel="noopener">@vpnclientpro3</a>
+      <div class="header-actions">
+        <button class="btn" id="toggle-pass" type="button">نمایش/مخفی پسورد</button>
+        <a class="channel-btn" id="header-channel" href="https://t.me/vpnclientpro3" target="_blank" rel="noopener">@vpnclientpro3</a>
       </div>
     </header>
 
     <div class="toolbar">
       <input id="search-input" class="search" type="search" placeholder="جستجو کشور، IP یا پورت..." />
-      <button id="copy-all-btn" class="btn" type="button">کپی همه سرورها</button>
+      <a class="btn" href="#bottom-auth-box">یوزرنیم و پسورد پایین صفحه</a>
     </div>
 
     <div id="servers-grid" class="grid"></div>
 
+    <section class="bottom-auth" id="bottom-auth-box">
+      <div class="bottom-auth-head">
+        <strong>یوزرنیم و پسورد اتصال OpenConnect</strong>
+        <button class="btn" id="copy-both-bottom" type="button">کپی هر دو</button>
+      </div>
+      <div class="bottom-auth-grid" id="bottom-auth-fields"></div>
+    </section>
+
     <footer>
-      <span>کانال رسمی پشتیبانی و آپدیت:</span>
-      <a id="footer-tg" href="https://t.me/vpnclientpro3" target="_blank" rel="noopener">@vpnclientpro3</a>
+      <span>کانال رسمی:</span>
+      <a id="footer-channel" href="https://t.me/vpnclientpro3" target="_blank" rel="noopener">@vpnclientpro3</a>
     </footer>
   </div>
 
@@ -312,55 +419,63 @@
       const user = (AUTH_CONFIG.user || "").trim();
       const pass = (AUTH_CONFIG.pass || "").trim();
       const channelHandle = (AUTH_CONFIG.channel || "@vpnclientpro3").trim().replace(/^@/, "");
+      const channelUrl = `https://t.me/${channelHandle}`;
+
       let showPass = false;
       let servers = [];
 
-      const hdrUser = document.getElementById("hdr-user");
-      const hdrPass = document.getElementById("hdr-pass");
-      const tgLink = document.getElementById("tg-link");
-      const footerTg = document.getElementById("footer-tg");
       const grid = document.getElementById("servers-grid");
       const countEl = document.getElementById("server-count");
       const searchInput = document.getElementById("search-input");
+      const bottomFields = document.getElementById("bottom-auth-fields");
+
+      ["header-channel", "footer-channel"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.href = channelUrl;
+        el.textContent = `@${channelHandle}`;
+      });
 
       const mask = (v) => "•".repeat(Math.max(6, (v || "").length));
 
-      function flashBtn(btn, doneText = "کپی شد") {
-        const old = btn.textContent;
-        btn.textContent = doneText;
+      function flashBtn(btn, text = "✓") {
+        const prev = btn.textContent;
+        btn.textContent = text;
         btn.classList.add("ok");
         setTimeout(() => {
-          btn.textContent = old;
+          btn.textContent = prev;
           btn.classList.remove("ok");
         }, 1200);
       }
 
-      function updateHeader() {
-        hdrUser.textContent = `User: ${user || "-"}`;
-        hdrPass.textContent = `Pass: ${showPass ? (pass || "-") : mask(pass)}`;
-        const url = `https://t.me/${channelHandle}`;
-        tgLink.href = url;
-        tgLink.textContent = `@${channelHandle}`;
-        footerTg.href = url;
-        footerTg.textContent = `@${channelHandle}`;
+      function parseLines(raw) {
+        return raw
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter((l) => l && !l.startsWith("#"))
+          .map((line) => {
+            const [country, endpoint] = line.split("|").map((s) => (s || "").trim());
+            return { country: country || "Server", endpoint: endpoint || line };
+          });
       }
 
       async function loadServers() {
         try {
           const res = await fetch(`./servers.txt?t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) return [];
-          const txt = await res.text();
-          return txt
-            .split(/\r?\n/)
-            .map((l) => l.trim())
-            .filter((l) => l && !l.startsWith("#"))
-            .map((line) => {
-              const [country, endpoint] = line.split("|").map((s) => (s || "").trim());
-              return { country: country || "Server", endpoint: endpoint || line };
-            });
-        } catch {
-          return [];
-        }
+          if (res.ok) {
+            const parsed = parseLines(await res.text());
+            if (parsed.length) return parsed;
+          }
+        } catch {}
+
+        return parseLines(`
+          سوئد 🇸🇪 | 188.126.73.154:1600
+          ترکیه 🇹🇷 | 188.132.173.36:1600
+          آمریکا 🇺🇸 | 37.221.112.226:1600
+          هلند 🇳🇱 | 82.103.130.74:1600
+          آلمان DE 🇩🇪 | 5.45.184.151:1600
+          امارات UAE 🇦🇪 | 45.9.250.188:1600
+        `);
       }
 
       function makeField(labelText, valueText, isPass = false) {
@@ -377,18 +492,28 @@
         val.className = "val";
         val.textContent = isPass && !showPass ? mask(valueText) : valueText;
 
-        const mini = document.createElement("button");
-        mini.type = "button";
-        mini.className = "mini-btn";
-        mini.textContent = "کپی";
-        mini.addEventListener("click", async () => {
-          await navigator.clipboard.writeText(valueText);
-          flashBtn(mini, "✓");
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "mini-btn";
+        copyBtn.textContent = "کپی";
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(valueText);
+            flashBtn(copyBtn, "✓");
+          } catch {}
         });
 
-        row.append(val, mini);
+        row.append(val, copyBtn);
         box.append(lbl, row);
         return box;
+      }
+
+      function renderBottomAuth() {
+        bottomFields.innerHTML = "";
+        bottomFields.append(
+          makeField("یوزرنیم (Username)", user),
+          makeField("پسورد (Password)", pass, true)
+        );
       }
 
       function render() {
@@ -401,61 +526,53 @@
         grid.innerHTML = "";
 
         filtered.forEach((srv) => {
+          const shell = document.createElement("div");
+          shell.className = "flash-card";
+
           const card = document.createElement("div");
           card.className = "card";
 
+          const head = document.createElement("div");
+          head.className = "card-head";
+
           const country = document.createElement("div");
-          country.className = "country";
+          country.className = "country-label";
           country.textContent = srv.country;
 
-          const copyBtn = document.createElement("button");
-          copyBtn.type = "button";
-          copyBtn.className = "copy-btn";
-          copyBtn.textContent = "کپی سرور + یوزرنیم + پسورد";
-          copyBtn.addEventListener("click", async () => {
-            const text = `${srv.country} | ${srv.endpoint}\nUser: ${user}\nPass: ${pass}\nChannel: @${channelHandle}`;
-            await navigator.clipboard.writeText(text);
-            flashBtn(copyBtn, "کپی شد");
-          });
+          const tag = document.createElement("span");
+          tag.className = "proto-tag";
+          tag.textContent = "OpenConnect";
+
+          head.append(country, tag);
 
           card.append(
-            country,
-            makeField("Host / Port", srv.endpoint),
-            makeField("Username", user),
-            makeField("Password", pass, true),
-            copyBtn
+            head,
+            makeField("سرور / پورت", srv.endpoint),
+            makeField("یوزرنیم", user),
+            makeField("پسورد", pass, true)
           );
-          grid.appendChild(card);
+
+          shell.appendChild(card);
+          grid.appendChild(shell);
         });
+
+        renderBottomAuth();
       }
-
-      document.getElementById("copy-user").addEventListener("click", async (e) => {
-        await navigator.clipboard.writeText(user);
-        flashBtn(e.currentTarget, "✓");
-      });
-
-      document.getElementById("copy-pass").addEventListener("click", async (e) => {
-        await navigator.clipboard.writeText(pass);
-        flashBtn(e.currentTarget, "✓");
-      });
 
       document.getElementById("toggle-pass").addEventListener("click", () => {
         showPass = !showPass;
-        updateHeader();
         render();
       });
 
-      document.getElementById("copy-all-btn").addEventListener("click", async (e) => {
-        const lines = servers.map(
-          (s) => `${s.country} | ${s.endpoint} | User: ${user} | Pass: ${pass}`
-        );
-        await navigator.clipboard.writeText(lines.join("\n"));
-        flashBtn(e.currentTarget, "همه کپی شدند");
+      document.getElementById("copy-both-bottom").addEventListener("click", async (e) => {
+        try {
+          await navigator.clipboard.writeText(`User: ${user}\nPass: ${pass}`);
+          flashBtn(e.currentTarget, "کپی شد");
+        } catch {}
       });
 
       searchInput.addEventListener("input", render);
 
-      updateHeader();
       servers = await loadServers();
       render();
     })();
